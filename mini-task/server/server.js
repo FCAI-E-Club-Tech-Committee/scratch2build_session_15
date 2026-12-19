@@ -41,12 +41,14 @@ app.post("/api/activities", (req, res) => {
 
   if (!title || !category) {
     return res.status(400).json({
-      error: "Both title and category are required. Check req.body and Content-Type header.",
+      error:
+        "Both title and category are required. Check req.body and Content-Type header.",
     });
   }
 
   const newActivity = {
-    id: activities.length > 0 ? Math.max(...activities.map((a) => a.id)) + 1 : 1,
+    id:
+      activities.length > 0 ? Math.max(...activities.map((a) => a.id)) + 1 : 1,
     title: title.trim(),
     category: category.trim(),
   };

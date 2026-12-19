@@ -2,22 +2,26 @@ import express from "express";
 import cors from "cors";
 
 const app = express();
-const PORT = 5000;
+const PORT = 8000;
 
 // DEMO STEP 2: Configured cors() middleware emits Access-Control-Allow-Origin: http://localhost:3000
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: "http://127.0.0.1:5500",
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type"],
-  })
+  }),
 );
 
 app.use(express.json());
 
 const announcements = [
   { id: 1, title: "Milestone 2 Integration Freeze on Tuesday", tag: "Ops" },
-  { id: 2, title: "Export Postman Collection to docs/postman_collection.json", tag: "API" },
+  {
+    id: 2,
+    title: "Export Postman Collection to docs/postman_collection.json",
+    tag: "API",
+  },
 ];
 
 app.get("/api/announcements", (req, res) => {

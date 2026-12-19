@@ -2,9 +2,9 @@ import express from "express";
 import cors from "cors";
 
 const app = express();
-const PORT = 5000;
+const PORT = 8000;
 
-app.use(cors({ origin: "http://localhost:3000" }));
+app.use(cors({ origin: "http://127.0.0.1:5501" }));
 
 // DEMO: Comment this line out to show req.body is undefined on POST requests.
 // Re-enable it to demonstrate 400 Bad Request vs 201 Created validation.
@@ -24,7 +24,8 @@ app.post("/api/activities", (req, res) => {
 
   if (!title || typeof title !== "string" || !title.trim()) {
     return res.status(400).json({
-      error: "Validation failed: 'title' is required. (Is express.json() enabled and Content-Type set?)",
+      error:
+        "Validation failed: 'title' is required. (Is express.json() enabled and Content-Type set?)",
     });
   }
 
@@ -46,5 +47,7 @@ app.delete("/api/activities/:id", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`[Demo 02: Payload Validation] Running on http://localhost:${PORT}`);
+  console.log(
+    `[Demo 02: Payload Validation] Running on http://localhost:${PORT}`,
+  );
 });

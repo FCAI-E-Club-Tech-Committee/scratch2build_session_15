@@ -1,7 +1,7 @@
 import express from "express";
 
 const app = express();
-const PORT = 5000;
+const PORT = 8000;
 
 // DEMO STEP 1: Intentionally NO cors() middleware here.
 // Fetching this from http://localhost:3000 triggers a browser CORS block.

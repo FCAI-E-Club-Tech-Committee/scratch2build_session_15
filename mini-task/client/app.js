@@ -75,7 +75,9 @@ async function fetchActivities() {
   } catch (error) {
     setStatus("CORS / Network Error", "social");
     renderActivities([]);
-    showError(`GET failed: ${error.message}. Open DevTools Console & Network tab.`);
+    showError(
+      `GET failed: ${error.message}. Open DevTools Console & Network tab.`,
+    );
   }
 }
 
