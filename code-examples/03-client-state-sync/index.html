@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo — Client State Sync &amp; Optimistic Delete</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 2rem;
+      }
+      .card {
+        max-width: 680px;
+        margin: 0 auto;
+        background: #1e293b;
+        padding: 1.5rem;
+        border-radius: 8px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 0.75rem;
+        padding: 0.65rem 0.9rem;
+        background: #0f172a;
+        border-radius: 6px;
+        border: 1px solid #334155;
+      }
+      button {
+        background: #ef4444;
+        color: #fff;
+        border: none;
+        padding: 0.4rem 0.75rem;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button.secondary {
+        background: #0284c7;
+      }
+      .status {
+        color: #38bdf8;
+        font-size: 0.9rem;
+        margin: 0.75rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Optimistic UI Delete &amp; Rollback Demo</h2>
+      <p>
+        Start <code>npm run demo:payload</code> on port <code>5000</code>, then
+        delete an item. Toggle <strong>Simulate Failure</strong> to watch the
+        rollback.
+      </p>
+      <div
+        style="
+          margin-top: 1rem;
+          display: flex;
+          gap: 0.75rem;
+          align-items: center;
+          flex-wrap: wrap;
+        "
+      >
+        <button id="btn-reload" class="secondary">Reload List</button>
+        <label style="font-size: 0.9rem; cursor: pointer">
+          <input type="checkbox" id="fail-toggle" /> Simulate Server Failure
+          (500)
+        </label>
+      </div>
+      <p id="status" class="status">Status: Ready</p>
+      <div id="list"></div>
+    </div>
+
+    <script>
+      const API_URL = "http://localhost:5000/api/activities";
+      const listEl = document.getElementById("list");
+      const statusEl = document.getElementById("status");
+      const failToggle = document.getElementById("fail-toggle");
+
+      let items = [];
+
+      function render() {
+        listEl.innerHTML = items
+          .map(
+            (item) => `
+          <div class="row">
+            <span>${item.title}</span>
+            <button data-id="${item.id}">Delete</button>
+          </div>`,
+          )
+          .join("");
+
+        listEl.querySelectorAll("button[data-id]").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            handleDelete(Number(btn.dataset.id)),
+          );
+        });
+      }
+
+      async function loadItems() {
+        statusEl.textContent = "Status: Loading...";
+        try {
+          const res = await fetch(API_URL);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          items = await res.json();
+          render();
+          statusEl.textContent = `Status: 200 OK (${items.length} items)`;
+        } catch (err) {
+          statusEl.textContent = `Status: Error — ${err.message}`;
+        }
+      }
+
+      async function handleDelete(id) {
+        const previous = [...items];
+        // Optimistic UI update: remove immediately
+        items = items.filter((i) => i.id !== id);
+        render();
+        statusEl.textContent = `Status: Optimistically removed #${id}...`;
+
+        try {
+          if (failToggle.checked) {
+            throw new Error("Simulated HTTP 500 Internal Server Error");
+          }
+          const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          statusEl.textContent = `Status: Deleted #${id} on server`;
+        } catch (err) {
+          // Rollback UI state on failure
+          items = previous;
+          render();
+          statusEl.textContent = `Status: Rolled back #${id} (${err.message})`;
+        }
+      }
+
+      document
+        .getElementById("btn-reload")
+        .addEventListener("click", loadItems);
+      loadItems();
+    </script>
+  </body>
+</html>

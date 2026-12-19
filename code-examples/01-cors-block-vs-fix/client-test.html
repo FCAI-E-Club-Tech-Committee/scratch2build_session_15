@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo — CORS &amp; Client State Sync (:3000 -> :5000)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 2rem; }
+    .card { max-width: 680px; margin: 0 auto; background: #1e293b; padding: 1.5rem; border-radius: 8px; }
+    button { background: #0284c7; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    input { padding: 0.5rem; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; width: 65%; }
+    li { margin-top: 0.5rem; padding: 0.5rem; background: #0f172a; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Live Demo: Origin :3000 Fetching API :5000</h2>
+    <button id="btn-load">GET /api/announcements</button>
+    <div style="margin-top: 1rem;">
+      <input id="title-input" placeholder="New announcement title..." />
+      <button id="btn-add">POST Item</button>
+    </div>
+    <p id="status" style="color: #38bdf8;">Status: Idle</p>
+    <ul id="list"></ul>
+  </div>
+  <script>
+    const API_URL = "http://localhost:5000/api/announcements";
+    const statusEl = document.getElementById("status");
+    const listEl = document.getElementById("list");
+
+    async function loadItems() {
+      statusEl.textContent = "Status: Fetching from :5000...";
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        statusEl.textContent = "Status: 200 OK (" + data.length + " items)";
+        listEl.innerHTML = data.map((i) => "<li>[" + i.tag + "] " + i.title + "</li>").join("");
+      } catch (err) {
+        statusEl.textContent = "Status: BLOCKED / ERROR " + err.message;
+      }
+    }
+
+    document.getElementById("btn-load").addEventListener("click", loadItems);
+    document.getElementById("btn-add").addEventListener("click", async () => {
+      const title = document.getElementById("title-input").value.trim();
+      if (!title) return;
+      await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, tag: "Live" }),
+      });
+      document.getElementById("title-input").value = "";
+      loadItems();
+    });
+  </script>
+</body>
+</html>

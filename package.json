@@ -1,0 +1,18 @@
+{
+  "name": "scratch2build_session_15",
+  "version": "1.0.0",
+  "description": "Week 8 Session 15 Full-Stack Integration, CORS Resolution & State Sync Sandbox",
+  "type": "module",
+  "scripts": {
+    "demo:cors-block": "node code-examples/01-cors-block-vs-fix/server-blocked.js",
+    "demo:cors-fix": "node code-examples/01-cors-block-vs-fix/server-fixed.js",
+    "demo:payload": "node code-examples/02-payload-validation/server.js",
+    "minitask:server": "node mini-task/server/server.js",
+    "task:client": "npx serve mini-task/client -l 3000",
+    "solution:server": "node solution/server/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

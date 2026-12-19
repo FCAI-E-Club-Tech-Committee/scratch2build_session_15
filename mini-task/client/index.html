@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FCAI Activity Portal — Session 15 CORS Diagnostic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#main" class="brand">
+        <span class="brand-name">FCAI</span>
+        <span class="brand-sub">Activity Portal</span>
+      </a>
+      <nav class="site-nav" aria-label="Portal navigation">
+        <ul>
+          <li><a href="#activities">Activities</a></li>
+          <li><a href="#publish">Add Activity</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Session 15 · Diagnostic Mini-Task</span>
+      <h1>CORS <span class="accent">&amp;</span> payload sync</h1>
+      <p class="lede">
+        Connect the frontend on <code>localhost:3000</code> to the Express API on <code>localhost:5000</code> by fixing the missing CORS header, JSON body parser, and <code>Content-Type</code> header.
+      </p>
+    </section>
+
+    <section class="toolbar" aria-label="Connection status">
+      <div class="toolbar-inner">
+        <span id="statusBadge" class="badge" data-category="workshop" aria-live="polite">Connecting</span>
+        <p class="counter" id="activityCount" aria-live="polite">Showing 0 Activities</p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section id="publish" class="publish" aria-labelledby="publish-heading">
+        <h2 id="publish-heading">Add activity</h2>
+        <form id="activityForm" class="publish-form" novalidate>
+          <div class="field">
+            <label for="titleInput">Activity title</label>
+            <input type="text" id="titleInput" placeholder="e.g., DevTools Network Drill" />
+          </div>
+
+          <div class="field">
+            <label for="categoryInput">Category</label>
+            <select id="categoryInput">
+              <option value="Tech">Tech</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Social">Social</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Add activity</button>
+          <p id="errorBanner" class="form-feedback" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <section id="activities" class="section" aria-labelledby="activities-heading">
+        <div class="section-head">
+          <h2 id="activities-heading">Live activities</h2>
+          <span class="eyebrow">GET /api/activities</span>
+        </div>
+
+        <ul id="activityList" class="events-grid"></ul>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <p class="empty-title">No activities loaded</p>
+          <p>Fix the CORS and JSON parsing bugs, then refresh this page.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>FCAI E-Club · Scratch2Build</span>
+      <span>Client :3000 → API :5000</span>
+    </div>
+  </footer>
+</body>
+</html>
