@@ -97,6 +97,7 @@ activityForm.addEventListener("submit", async (e) => {
     const response = await fetch(API_URL, {
       method: "POST",
       body: JSON.stringify({ title, category }),
+      headers: { "Content-Type": "application/json" }
     });
 
     const data = await response.json();
