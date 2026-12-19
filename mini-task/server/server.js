@@ -7,13 +7,14 @@
  *  - Bug 2: Register `app.use(express.json())` before the routes so `req.body` is parsed.
  */
 
-const express = require("express");
-// BUG 1: Missing `cors` import and middleware
+import express from "express";
+import cors from "cors";
 
 const app = express();
 const PORT = 5000;
 
-// BUG 2: Missing `app.use(express.json())` before routes
+app.use(cors({ origin: "http://localhost:3000" }));
+app.use(express.json());
 
 const activities = [
   {
