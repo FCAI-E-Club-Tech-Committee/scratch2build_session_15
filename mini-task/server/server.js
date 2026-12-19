@@ -6,10 +6,12 @@
  *           so the response includes `Access-Control-Allow-Origin: http://localhost:3000`.
  *  - Bug 2: Register `app.use(express.json())` before the routes so `req.body` is parsed.
  */
-
+import express from 'express';
+import cors from 'cors';
 const express = require("express");
 // BUG 1: Missing `cors` import and middleware
-
+app.use(express.json());
+app.use(cors({origin: "http://localhost:3000"}));
 const app = express();
 const PORT = 5000;
 
