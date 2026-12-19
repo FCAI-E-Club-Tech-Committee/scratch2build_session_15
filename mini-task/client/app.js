@@ -94,10 +94,11 @@ activityForm.addEventListener("submit", async (e) => {
 
   try {
     // BUG 3: Missing headers: { "Content-Type": "application/json" }
-    const response = await fetch(API_URL, {
-      method: "POST",
-      body: JSON.stringify({ title, category }),
-    });
+  const response = await fetch(API_URL, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" }, // Bug 3
+  body: JSON.stringify({ title, category }),
+  });
 
     const data = await response.json();
     if (!response.ok) {
