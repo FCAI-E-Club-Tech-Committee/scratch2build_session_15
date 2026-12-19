@@ -9,11 +9,16 @@
 
 const express = require("express");
 // BUG 1: Missing `cors` import and middleware
+const express = require("express");
+const cors = required("cores")
+
 
 const app = express();
+app.use(cors({ origin: "http://localhost:3000" }));
 const PORT = 5000;
 
 // BUG 2: Missing `app.use(express.json())` before routes
+app.use(express.json());
 
 const activities = [
   {
