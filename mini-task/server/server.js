@@ -7,8 +7,8 @@
  *  - Bug 2: Register `app.use(express.json())` before the routes so `req.body` is parsed.
  */
 
-const express = require("express");
-const cors = require("cors");
+import express from "express";
+import cors from "cors";
 
 const app = express();
 const PORT = 5000;
